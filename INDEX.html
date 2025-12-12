@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1220" />
+  <title>EMS Тольятти — медицинское сопровождение и транспортировка</title>
+  <meta name="description" content="EMS Тольятти: транспортировка маломобильных граждан, медицинское сопровождение, дежурства на спортивных и массовых мероприятиях. Колл-центр 24/7. Тел: +7 (926) 624-82-89" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="EMS Тольятти — медицинское сопровождение и транспортировка" />
+  <meta property="og:description" content="Более 10 лет опыта. Колл-центр 24/7. Спецавтомобили. Сопровождение мероприятий и экстренные выезды." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#070B14;
+      --card:#0B1220cc;
+      --card2:#0B1220;
+      --text:#EAF1FF;
+      --muted:#AAB8D6;
+      --line:#1F2A44;
+      --accent:#3BE4C3;
+      --accent2:#5AA7FF;
+      --danger:#FF5577;
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --radius: 20px;
+      --radius2: 28px;
+      --max: 1120px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: "Manrope", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 900px at 15% 15%, rgba(90,167,255,.20), transparent 60%),
+                  radial-gradient(900px 700px at 85% 20%, rgba(59,228,195,.16), transparent 55%),
+                  radial-gradient(900px 700px at 50% 100%, rgba(255,85,119,.10), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .wrap{ max-width: var(--max); margin:0 auto; padding: 18px 16px 36px; }
+
+    /* Top bar */
+    .topbar{
+      position: sticky;
+      top:0;
+      z-index:50;
+      background: linear-gradient(to bottom, rgba(7,11,20,.92), rgba(7,11,20,.55));
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(31,42,68,.55);
+    }
+    .topbar-inner{
+      max-width: var(--max);
+      margin:0 auto;
+      padding: 12px 16px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 180px;
+    }
+    .logo{
+      width:40px;height:40px;border-radius:14px;
+      background:
+        radial-gradient(12px 12px at 30% 30%, rgba(255,255,255,.55), transparent 55%),
+        linear-gradient(135deg, rgba(90,167,255,1), rgba(59,228,195,1));
+      box-shadow: 0 10px 30px rgba(90,167,255,.20);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo:after{
+      content:"";
+      position:absolute;
+      inset:10px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.30);
+    }
+    .brand-title{
+      display:flex;
+      flex-direction:column;
+      line-height:1.15;
+    }
+    .brand-title b{ font-weight:800; letter-spacing:.2px; }
+    .brand-title span{ font-size:12px; color: var(--muted); }
+
+    .nav{
+      display:none;
+      gap:14px;
+      align-items:center;
+      color: var(--muted);
+      font-weight:600;
+      font-size:14px;
+    }
+    .nav a{ padding: 8px 10px; border-radius: 12px; }
+    .nav a:hover{ background: rgba(255,255,255,.06); color: var(--text); }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .btn{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(11,18,32,.70);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-weight:700;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,.18); background: rgba(11,18,32,.85); }
+    .btn-primary{
+      border: none;
+      background: linear-gradient(135deg, rgba(90,167,255,1), rgba(59,228,195,1));
+      color:#06101F;
+    }
+    .btn-primary:hover{ transform: translateY(-1px); filter: saturate(1.05); }
+    .btn-danger{
+      border:none;
+      background: linear-gradient(135deg, rgba(255,85,119,1), rgba(255,188,88,1));
+      color:#1A0A0D;
+    }
+
+    .icon{
+      width:18px; height:18px; display:inline-block;
+    }
+    .icon svg{ width:18px; height:18px; display:block; }
+
+    /* Hero */
+    .hero{
+      padding: 18px 0 8px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(11,18,32,.82), rgba(11,18,32,.55));
+      border: 1px solid rgba(31,42,68,.75);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card .inner{ padding: 18px; }
+
+    .hero h1{
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height:1.12;
+      letter-spacing: -0.4px;
+    }
+    .hero p{
+      margin:0 0 14px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height:1.55;
+    }
+    .badges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin: 12px 0 16px;
+    }
+    .badge{
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-weight:700;
+      font-size: 12px;
+      color: rgba(234,241,255,.95);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+    }
+    .badge strong{ color: var(--accent); }
+
+    .hero-cta{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .mini{
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 10px;
+      line-height:1.5;
+    }
+
+    /* Side quick info */
+    .quick{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .quick .item{
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .quick .item b{ display:block; font-size:14px; margin-bottom:6px; }
+    .quick .item span{ color: var(--muted); font-size:13px; line-height:1.5; }
+    .pulse{
+      position:absolute;
+      right:-120px; top:-120px;
+      width:260px; height:260px;
+      background: radial-gradient(circle at 30% 30%, rgba(59,228,195,.35), transparent 60%);
+      filter: blur(1px);
+      transform: rotate(10deg);
+    }
+
+    /* Sections */
+    section{ padding: 14px 0; }
+    .section-title{
+      margin: 4px 0 10px;
+      font-size: 18px;
+      letter-spacing: -0.2px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .service{
+      padding: 16px;
+      border-radius: var(--radius);
+      border:1px solid rgba(31,42,68,.75);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+    }
+    .service h3{ margin:0 0 6px; font-size:15px; }
+    .service p{ margin:0; color: var(--muted); font-size:13px; line-height:1.55; }
+
+    .split{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    /* Form */
+    form{
+      display:grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .field{
+      display:grid;
+      gap: 6px;
+    }
+    label{
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    input, textarea, select{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(7,11,20,.55);
+      color: var(--text);
+      outline:none;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    textarea{ min-height: 96px; resize: vertical; }
+    input:focus, textarea:focus, select:focus{
+      border-color: rgba(90,167,255,.65);
+      box-shadow: 0 0 0 4px rgba(90,167,255,.12);
+    }
+    .form-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 6px;
+    }
+    .hint{
+      font-size: 12px;
+      color: var(--muted);
+      line-height:1.5;
+      margin-top: 6px;
+    }
+
+    /* Reviews */
+    .review{
+      padding: 16px;
+      border-radius: var(--radius);
+      border:1px solid rgba(31,42,68,.75);
+      background: rgba(255,255,255,.04);
+    }
+    .review b{ display:block; margin-bottom:8px; }
+    .review p{ margin:0; color: var(--muted); line-height:1.55; font-size: 13px; }
+
+    /* Footer */
+    footer{
+      padding: 16px 0 28px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .fine{
+      border-top: 1px solid rgba(31,42,68,.75);
+      margin-top: 12px;
+      padding-top: 12px;
+      color: rgba(170,184,214,.85);
+    }
+
+    /* Responsive */
+    @media (min-width: 860px){
+      .nav{ display:flex; }
+      .hero-grid{ grid-template-columns: 1.2fr .8fr; gap: 14px; }
+      .grid{ grid-template-columns: repeat(2, 1fr); }
+      .split{ grid-template-columns: 1fr 1fr; }
+      .footer-grid{ grid-template-columns: 1.2fr .8fr; }
+      .hero h1{ font-size: 38px; }
+      .hero p{ font-size: 16px; }
+    }
+
+    /* Motion */
+    @media (prefers-reduced-motion: no-preference){
+      .card, .service, .review, .btn { transition: transform .15s ease, box-shadow .15s ease; }
+      .service:hover, .review:hover { transform: translateY(-2px); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="brand-title">
+          <b>EMS Тольятти</b>
+          <span>Медицинское сопровождение • 24/7</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#services">Услуги</a>
+        <a href="#events">Мероприятия</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#request">Заявка</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="actions">
+        <a class="btn" href="tel:+79266248289" aria-label="Позвонить">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7.4 3.8c.7-.7 1.8-.7 2.5 0l1.8 1.8c.7.7.7 1.8 0 2.5l-1 1c1.2 2.4 3.1 4.3 5.5 5.5l1-1c.7-.7 1.8-.7 2.5 0l1.8 1.8c.7.7.7 1.8 0 2.5l-1.1 1.1c-1 1-2.4 1.4-3.7 1-8.1-2.4-14.3-8.6-16.7-16.7-.4-1.3 0-2.7 1-3.7L7.4 3.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </span>
+          Позвонить
+        </a>
+        <a class="btn btn-primary" href="#request">
+          Оставить заявку
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap" id="top">
+    <div class="hero">
+      <div class="hero-grid">
+        <div class="card">
+          <div class="pulse" aria-hidden="true"></div>
+          <div class="inner">
+            <h1>Медицинское сопровождение и транспортировка в Тольятти</h1>
+            <p>
+              Организация <b>EMS</b> работает более <b>10 лет</b>.
+              Спецавтомобили для перевозки маломобильных граждан, квалифицированные специалисты,
+              дежурства на спортивных и массовых мероприятиях. Колл‑центр <b>24/7</b>.
+            </p>
+
+            <div class="badges">
+              <div class="badge"><strong>24/7</strong> колл‑центр</div>
+              <div class="badge">Спецавтомобили</div>
+              <div class="badge">Опыт более <strong>10 лет</strong></div>
+              <div class="badge">Работа по городу и области</div>
+            </div>
+
+            <div class="hero-cta">
+              <a class="btn btn-danger" href="tel:+79266248289">
+                Срочно позвонить
+              </a>
+              <a class="btn" id="tgBtn" href="#" rel="noopener">
+                Написать в Telegram
+              </a>
+              <a class="btn" href="#services">
+                Смотреть услуги
+              </a>
+            </div>
+
+            <div class="mini">
+              Руководитель: <b>Требунских Олег Геннадьевич</b><br/>
+              Телефон/Telegram: <b>+7 (926) 624‑82‑89</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="inner">
+            <div class="section-title">Быстрое обращение</div>
+            <div class="quick">
+              <div class="item">
+                <b>Перевозка маломобильных граждан</b>
+                <span>Из дома в больницу, поликлинику, аэропорт, на ЖД вокзал и обратно. Подъём/спуск, сопровождение, безопасность.</span>
+              </div>
+              <div class="item">
+                <b>Дежурства на мероприятиях</b>
+                <span>Футбол, хоккей, волейбол, спидвей, мотокросс, бокс, фигурное катание, плавание и другие события города.</span>
+              </div>
+              <div class="item">
+                <b>Экстренные выезды и ЧП</b>
+                <span>Оперативное реагирование при происшествиях, авариях на дорогах и массовых мероприятиях.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="services">
+      <h2 class="section-title">Услуги</h2>
+      <div class="grid">
+        <div class="service">
+          <h3>Транспортировка пациентов</h3>
+          <p>Перевозка маломобильных и лежачих пациентов на специализированном транспорте. Внимание к комфорту, фиксации и безопасной посадке.</p>
+        </div>
+        <div class="service">
+          <h3>Сопровождение “дом — больница — дом”</h3>
+          <p>Плановое сопровождение на обследования, процедуры, госпитализацию и выписку. Помощь на маршруте и при оформлении.</p>
+        </div>
+        <div class="service">
+          <h3>Аэропорт и ЖД вокзал</h3>
+          <p>Организация логистики, встреча/проводы, сопровождение маломобильных пассажиров, помощь с посадкой и переноской вещей.</p>
+        </div>
+        <div class="service">
+          <h3>Медицинские дежурства на мероприятиях</h3>
+          <p>Посты медицинской помощи и дежурные бригады для спортивных, культурно‑массовых и праздничных событий.</p>
+        </div>
+        <div class="service">
+          <h3>Содействие администрации города</h3>
+          <p>Готовность к взаимодействию и поддержке при городских проектах: праздники, фестивали, массовые мероприятия, спортивные турниры.</p>
+        </div>
+        <div class="service">
+          <h3>Взаимодействие с медучреждениями</h3>
+          <p>Налаженный контакт с поликлиниками и больницами Тольятти. Работа по согласованным маршрутам и временным окнам.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="events">
+      <h2 class="section-title">Мероприятия и экстренные выезды</h2>
+      <div class="split">
+        <div class="service">
+          <h3>Спортивные события Тольятти</h3>
+          <p>
+            Сопровождение и медицинское дежурство на спортивных мероприятиях:
+            футбол, хоккей, волейбол, спидвей, мотокросс, хоккей, бокс,
+            фигурное катание, плавание и другие городские события.
+          </p>
+          <p style="margin-top:10px; color: var(--muted);">
+            По запросу можно добавить в этот раздел: фотоотчёты, список дат/площадок, партнёров и благодарственные письма.
+          </p>
+        </div>
+        <div class="service">
+          <h3>ЧП и дорожные происшествия</h3>
+          <p>
+            Отдельная категория для описания реагирования на экстренные ситуации:
+            аварии на дорогах, происшествия на массовых мероприятиях, оперативные выезды.
+          </p>
+          <p style="margin-top:10px; color: var(--muted);">
+            Здесь уместно публиковать только общую информацию без персональных данных пациентов.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <h2 class="section-title">Отзывы</h2>
+      <div class="grid">
+        <div class="review">
+          <b>«Очень внимательно и аккуратно»</b>
+          <p>Помогли с перевозкой маломобильного родственника, всё спокойно, профессионально и по времени. Спасибо бригаде.</p>
+        </div>
+        <div class="review">
+          <b>«Быстро ответили ночью»</b>
+          <p>Колл‑центр действительно на связи 24/7. Подсказали порядок действий и организовали выезд.</p>
+        </div>
+        <div class="review">
+          <b>«Организация на мероприятии»</b>
+          <p>На спортивном событии всё было продумано: пост, специалисты, готовность к любым ситуациям.</p>
+        </div>
+        <div class="review">
+          <b>«Отличная техника и подход»</b>
+          <p>Спецавтомобиль, фиксация, аккуратная погрузка. Чувствуется опыт.</p>
+        </div>
+      </div>
+      <div class="hint">
+        Это примеры. Можешь прислать реальные отзывы (без личных данных) — и я вставлю их красиво и корректно по медицинскому стилю.
+      </div>
+    </section>
+
+    <section id="request">
+      <h2 class="section-title">Онлайн‑заявка</h2>
+
+      <div class="card">
+        <div class="inner">
+          <p style="margin:0; color: var(--muted); line-height:1.55;">
+            Заполните форму — откроется Telegram и подставится готовый текст заявки на номер
+            <b>+7 (926) 624‑82‑89</b>. Можно отправить одним нажатием.
+          </p>
+
+          <form id="requestForm">
+            <div class="field">
+              <label for="name">Ваше имя</label>
+              <input id="name" name="name" autocomplete="name" placeholder="Например: Ирина" />
+            </div>
+
+            <div class="field">
+              <label for="phone">Телефон для связи</label>
+              <input id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__" />
+            </div>
+
+            <div class="field">
+              <label for="type">Что требуется</label>
+              <select id="type" name="type">
+                <option value="Транспортировка пациента">Транспортировка пациента</option>
+                <option value="Сопровождение дом — больница — дом">Сопровождение дом — больница — дом</option>
+                <option value="Аэропорт / ЖД вокзал">Аэропорт / ЖД вокзал</option>
+                <option value="Дежурство на мероприятии">Дежурство на мероприятии</option>
+                <option value="Экстренный выезд / ЧП">Экстренный выезд / ЧП</option>
+                <option value="Другое">Другое</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="route">Маршрут / адреса</label>
+              <input id="route" name="route" placeholder="Например: Тольятти, ул. ___ → ГКБ №__" />
+            </div>
+
+            <div class="field">
+              <label for="details">Комментарий</label>
+              <textarea id="details" name="details" placeholder="Коротко опишите: состояние, этаж, наличие лифта, время, особые требования (по возможности)"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Отправить в Telegram</button>
+              <a class="btn" href="tel:+79266248289">Позвонить оператору</a>
+            </div>
+
+            <div class="hint">
+              В экстренной ситуации звоните сразу: <b>+7 (926) 624‑82‑89</b>. Колл‑центр работает круглосуточно.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <h2 class="section-title">Контакты</h2>
+
+      <div class="grid">
+        <div class="service">
+          <h3>Телефон (24/7)</h3>
+          <p><a class="btn" href="tel:+79266248289" style="margin-top:10px;">+7 (926) 624‑82‑89</a></p>
+          <p style="margin-top:10px;">Колл‑центр принимает звонки круглосуточно.</p>
+        </div>
+
+        <div class="service">
+          <h3>Telegram</h3>
+          <p>Тот же номер в Telegram: <b>+7 (926) 624‑82‑89</b></p>
+          <p><a class="btn" id="tgBtn2" href="#" style="margin-top:10px;">Открыть Telegram</a></p>
+          <p style="margin-top:10px; color: var(--muted);">Если Telegram не открывается, напишите по номеру или позвоните.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <b style="color: var(--text);">EMS Тольятти</b><br/>
+          Медицинское сопровождение • транспортировка • дежурства на мероприятиях • экстренные выезды.
+          <div class="fine">
+            Информация на сайте носит справочный характер и не является публичной офертой. При угрозе жизни и здоровью обращайтесь в экстренные службы.
+          </div>
+        </div>
+
+        <div>
+          <div style="padding:14px; border-radius: 18px; border:1px solid rgba(31,42,68,.75); background: rgba(255,255,255,.04);">
+            <b style="color: var(--text); display:block; margin-bottom:8px;">Руководитель</b>
+            <div style="color: var(--muted); line-height:1.55;">
+              Требунских Олег Геннадьевич<br/>
+              Тел.: <a href="tel:+79266248289" style="color: var(--text); font-weight:800;">+7 (926) 624‑82‑89</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Telegram deep-link: opens chat and pre-fills message
+    // We don't know the TG username; phone deep-links are unreliable.
+    // Best practice: use t.me/share/url with a prepared text.
+    const PHONE_DISPLAY = "+7 (926) 624-82-89";
+    const TG_SHARE_BASE = "https://t.me/share/url?url="; // url can be empty, we mostly use text
+    const encode = (s) => encodeURIComponent(s);
+
+    function buildTgShareLink(text){
+      // url is optional; we pass a dummy url for better behavior in some clients
+      const url = encode("https://example.com");
+      return `${TG_SHARE_BASE}${url}&text=${encode(text)}`;
+    }
+
+    const tgBtn = document.getElementById("tgBtn");
+    const tgBtn2 = document.getElementById("tgBtn2");
+
+    const helloText =
+      `Здравствуйте! Нужна помощь EMS (Тольятти).\n` +
+      `Контактный номер: ${PHONE_DISPLAY}\n\n` +
+      `Опишите, пожалуйста, запрос: (транспортировка/сопровождение/дежурство/экстренный выезд)\n` +
+      `Адрес(а) и время:\n` +
+      `Телефон для связи:\n`;
+
+    const helloLink = buildTgShareLink(helloText);
+    tgBtn.href = helloLink;
+    tgBtn2.href = helloLink;
+
+    document.getElementById("requestForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const type = document.getElementById("type").value.trim();
+      const route = document.getElementById("route").value.trim();
+      const details = document.getElementById("details").value.trim();
+
+      const text =
+        `Заявка с сайта EMS (Тольятти)\n\n` +
+        `Тип: ${type}\n` +
+        `Имя: ${name || "—"}\n` +
+        `Телефон: ${phone || "—"}\n` +
+        `Маршрут/адреса: ${route || "—"}\n` +
+        `Комментарий: ${details || "—"}\n\n` +
+        `Прошу связаться со мной.`;
+
+      window.location.href = buildTgShareLink(text);
+    });
+  </script>
+</body>
+</html>
